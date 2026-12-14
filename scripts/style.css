@@ -956,28 +956,30 @@ body.prophet-page {
     bottom: 100%;
     left: 50%;
     transform: translateX(-50%);
-
     width: 180px;
     height: auto;
-
     border-radius: 5px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.2s ease;
-
     z-index: 100;
     pointer-events: none;
 }
 
-.featured a:hover .featured-preview,
-.featured a:focus .featured-preview {
+/* Desktop hover */
+@media (hover: hover) {
+    .featured a:hover .featured-preview,
+    .featured a:focus .featured-preview {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+/* Mobile tap */
+.featured a.show-preview .featured-preview {
     opacity: 1;
     visibility: visible;
-}
-.calling + .featured {
-    margin-top: -10px;
 }
 
 /* =====================================================
