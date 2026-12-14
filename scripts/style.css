@@ -75,6 +75,7 @@ th a, td a { color: #5fd3c0; }
 .mesadvo            { --accent: #6fd68f; }
 .jod                { --accent: #e8b45a; }
 .e-journal            { --accent: #8fdde0; }
+.ensign             { --accent: #4fb8a0; }  /* sea green */
 .hymn               { --accent: #a98bd6; }
 .book               { --accent: #b39af0; }
 .the-seer           { --accent: #c283e0; }
@@ -938,12 +939,42 @@ body.prophet-page {
     font-size: 12px;
     opacity: 0.8;
 }
-
+ /*Featured Prophets */
 .featured {
     font-size: 18px;
     margin: 2px 0 14px;
     color: var(--muted);
     font-style: italic;
+}
+.featured a {
+    position: relative;
+    display: inline-block;
+}
+
+.featured-preview {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 180px;
+    height: auto;
+
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease;
+
+    z-index: 100;
+    pointer-events: none;
+}
+
+.featured a:hover .featured-preview,
+.featured a:focus .featured-preview {
+    opacity: 1;
+    visibility: visible;
 }
 .calling + .featured {
     margin-top: -10px;
