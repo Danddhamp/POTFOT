@@ -84,3 +84,121 @@ document.addEventListener('keydown', (e) => {
         document.querySelector('.page-arrow-next')?.click();
     }
 });
+
+
+
+
+// Sort menu and extra filters for the teachings list. Paste at the bottom of prophet-page.js.
+(function () {
+    const filters = document.getElementById("filters");
+    const list = document.querySelector(".teachings-right");
+    if (!filters || !list) return;
+
+    const menu = document.createElement("select");
+    menu.id = "sortOrder";
+    menu.setAttribute("aria-label", "Sort teachings");
+    menu.innerHTML =
+        '<option value="newest">Most Recent First</option>' +
+        '<option value="oldest">Oldest First</option>' +
+        '<option value="title">Title (A-Z)</option>';
+    filters.appendChild(menu);
+
+    const months = ["january", "february", "march", "april", "may", "june", "july",
+                    "august", "september", "october", "november", "december"];
+    const text = (tile, part) => (tile.querySelector(part)?.textContent || "").trim();
+
+    // "2026-O" becomes 202610. A plain "2026" uses a month from the reference line, if any.
+    function dateKey(tile) {
+        const year = text(tile, ".year");
+        let month = /-A$/i.test(year) ? 4 : /-O$/i.test(year) ? 10 : 0;
+        if (!month) {
+            const found = text(tile, ".teaching-type").toLowerCase()
+                .match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/);
+            if (found) month = months.findIndex(m => m.startsWith(found[1])) + 1;
+        }
+        return (parseInt(year, 10) || 0) * 100 + month;
+    }
+
+    function sortTiles() {
+        const tiles = [...document.querySelectorAll(".page-layout .teaching-tile")];
+        tiles.sort((a, b) => {
+            if (menu.value === "title") return text(a, ".title").localeCompare(text(b, ".title"));
+            const difference = dateKey(a) - dateKey(b);
+            return menu.value === "oldest" ? difference : -difference;
+        });
+        tiles.forEach(tile => list.appendChild(tile));
+    }
+
+    // Extra filters. They hide tiles with their own class, so they stack with the existing filters.
+    const style = document.createElement("style");
+    style.textContent = ".teaching-tile.extra-hidden { display: none !important; }";
+    document.head.appendChild(style);
+
+    const allTiles = [...document.querySelectorAll(".page-layout .teaching-tile")];
+    const unique = values => [...new Set(values.filter(Boolean))].sort();
+    const decadeOf = tile => {
+        const year = parseInt(text(tile, ".year"), 10);
+        return year ? String(Math.floor(year / 10) * 10) : "";
+    };
+    const sessionOf = tile => (text(tile, ".year").match(/-([AO])$/i)?.[1] || "").toUpperCase();
+    const sourcesOf = tile => [...tile.querySelectorAll(".sources a")]
+        .map(a => a.textContent.trim()).filter(Boolean);
+
+    function addSelect(id, label, options) {
+        const select = document.createElement("select");
+        select.id = id;
+        select.setAttribute("aria-label", label);
+        select.add(new Option(label, "all"));
+        options.forEach(([value, name]) => select.add(new Option(name, value)));
+        filters.appendChild(select);
+        return select;
+    }
+
+    const decade = addSelect("decadeFilter", "All Decades",
+        unique(allTiles.map(decadeOf)).reverse().map(d => [d, d + "s"]));
+    const session = addSelect("sessionFilter", "All Sessions",
+        [["A", "April Conference"], ["O", "October Conference"]]);
+    const source = addSelect("sourceFilter", "All Sources",
+        unique(allTiles.flatMap(sourcesOf)).map(name => [name, name]));
+
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.textContent = "Clear Filters";
+    filters.appendChild(clear);
+
+    function updateCount() {
+        const count = document.getElementById("teachingCount");
+        if (!count) return;
+        const shown = allTiles.filter(t => getComputedStyle(t).display !== "none").length;
+        count.textContent = shown + (shown === 1 ? " teaching" : " teachings");
+    }
+
+    function applyExtra() {
+        allTiles.forEach(tile => {
+            const match =
+                (decade.value === "all" || decadeOf(tile) === decade.value) &&
+                (session.value === "all" || sessionOf(tile) === session.value) &&
+                (source.value === "all" || sourcesOf(tile).includes(source.value));
+            tile.classList.toggle("extra-hidden", !match);
+        });
+    }
+
+    [decade, session, source].forEach(select => select.addEventListener("change", applyExtra));
+
+    // Recount after any filter changes, once the existing script has done its part.
+    ["input", "change", "keyup"].forEach(type =>
+        filters.addEventListener(type, () => setTimeout(updateCount, 0)));
+
+    clear.addEventListener("click", () => {
+        filters.querySelectorAll("input, select").forEach(control => {
+            if (control === menu) return;
+            if (control.tagName === "SELECT") control.selectedIndex = 0;
+            else control.value = "";
+            ["input", "keyup", "change"].forEach(type =>
+                control.dispatchEvent(new Event(type, { bubbles: true })));
+        });
+    });
+
+    menu.addEventListener("change", sortTiles);
+    sortTiles();
+})();
