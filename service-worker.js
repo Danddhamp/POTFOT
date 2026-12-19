@@ -1,14 +1,14 @@
 
-const CACHE_NAME = "POTFOT-v3";
+const CACHE_NAME = "POTFOT-v4";
 
 const CORE_FILES = [
-  "/forgotten-prophets/",
-  "/forgotten-prophets/index.html",
-  "/forgotten-prophets/scripts/style.css",
-  "/forgotten-prophets/javascript/random-quote-homepage.js",
-  "/forgotten-prophets/javascript/sermons.js",
-  "/forgotten-prophets/manifest.json",
-  "/forgotten-prophets/media/images/favicon/favicon.png"
+  "/POTFOT/",
+  "/POTFOT/index.html",
+  "/POTFOT/scripts/style.css",
+  "/POTFOT/javascript/random-quote-homepage.js",
+  "/POTFOT/javascript/sermons.js",
+  "/POTFOT/manifest.json",
+  "/POTFOT/media/images/favicon/favicon.png"
 ];
 
 // Install and cache essential files
@@ -22,13 +22,15 @@ self.addEventListener("install", event => {
   self.skipWaiting();
 });
 
-// Activate and remove old caches
+// Activate and remove older POTFOT caches
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(names =>
       Promise.all(
         names
-          .filter(name => name !== CACHE_NAME)
+          .filter(name =>
+            name.startsWith("POTFOT-") && name !== CACHE_NAME
+          )
           .map(name => caches.delete(name))
       )
     )
@@ -45,10 +47,9 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
 
-  // Only handle your own website
   if (url.origin !== self.location.origin) return;
 
-  // Pages: try internet first, then cached copy
+  // Pages: network first, cached copy if offline
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
@@ -64,14 +65,14 @@ self.addEventListener("fetch", event => {
         .catch(async () => {
           return (
             await caches.match(request) ||
-            await caches.match("/forgotten-prophets/")
+            await caches.match("/POTFOT/")
           );
         })
     );
     return;
   }
 
-  // Other files: use cache first
+  // Other files: cache first
   event.respondWith(
     caches.match(request).then(cached => {
       if (cached) return cached;
