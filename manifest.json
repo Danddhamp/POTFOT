@@ -1,6 +1,6 @@
 {
-  "name": "The Forgotten Prophets",
-  "short_name": "Forgotten Prophets",
+  "name": "POTFOT",
+  "short_name": "POTFOT",
   "description": "A digital archive of the prophets of the latter days.",
   "start_url": "/forgotten-prophets/",
   "scope": "/forgotten-prophets/",
