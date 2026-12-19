@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "forgotten-prophets-v3";
+const CACHE_NAME = "POTFOT-v3";
 
 const CORE_FILES = [
   "/forgotten-prophets/",
