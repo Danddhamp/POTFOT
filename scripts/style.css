@@ -75,6 +75,7 @@ th a, td a { color: #5fd3c0; }
 .mesadvo            { --accent: #6fd68f; }
 .jod                { --accent: #e8b45a; }
 .e-journal            { --accent: #8fdde0; }
+.liahona             { --accent: #b2c838; }
 .ensign             { --accent: #4fb8a0; }  /* sea green */
 .hymn               { --accent: #a98bd6; }
 .book               { --accent: #b39af0; }
@@ -87,8 +88,9 @@ th a, td a { color: #5fd3c0; }
 .wasp               { --accent: #8cc3d8; }
 .chc                { --accent: #93a9b0; }
 .misc               { --accent: #6a95aa; }
-.gcldsorg           { --accent: #a6d36b; }
+.gcldsorg           { --accent: #6742d4; }
 .youtube             { --accent: #ee6b5e; }
+.christmas-devotional                { --accent: #e5484d; }  /* Christmas red (see the Christmas block at the bottom) */
 .byu-speeches       { --accent: #f0e6d2; }
 .byu-speeches       a { --accent: #8ab4f8; }
 .first-presidency   { --accent: #7aa9d8; }
@@ -1077,4 +1079,117 @@ a { transition: color .15s ease; }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; }
+}
+
+/* =====================================================
+   Type-matched accents
+   Each entry now picks up its source-type color beyond the
+   bullet and title: the timeline line, a soft wash, the type
+   label, and the bold labels all follow --accent.
+   Safe to delete as a block to go back to the earlier look.
+   ===================================================== */
+
+/* Dividers and timeline line pick up a hint of the type color */
+.teaching-tile {
+    border-bottom-color: color-mix(in srgb, var(--accent) 28%, var(--rule));
+    background: linear-gradient(to right,
+        color-mix(in srgb, var(--accent) 7%, transparent), transparent 65%);
+}
+.prophet-page .teaching-tile {
+    border-bottom: none;
+    border-left-color: color-mix(in srgb, var(--accent) 45%, var(--rule));
+}
+.prophet-page .teaching-tile:hover { border-left-color: var(--accent); }
+
+/* Bullet gets a soft halo in its own color */
+.teaching-tile::before {
+    box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.prophet-page .teaching-tile::before {
+    box-shadow: 0 0 0 4px var(--bg),
+                0 0 12px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Type label (e.g. "General Conference") and the bold field labels */
+.teaching-tile .teaching-type,
+.prophet-page .teaching-tile .teaching-type {
+    color: color-mix(in srgb, var(--accent) 75%, var(--ink));
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+.teaching-tile .topics strong,
+.teaching-tile .scripture-references strong,
+.prophet-page .teaching-tile .topics strong,
+.prophet-page .teaching-tile .scripture-references strong {
+    color: color-mix(in srgb, var(--accent) 60%, var(--ink));
+}
+
+/* =====================================================
+   Christmas Devotional: red, white and green
+   red  = bullet, type label, and the left side of the wash
+   white = title
+   green = source links, and the right side of the wash
+   ===================================================== */
+
+.christmas-devotional {
+    --xmas-red:   #e5484d;
+    --xmas-white: #fffaf2;
+    --xmas-green: #4cc27a;
+}
+
+/* Wash fades red -> white -> green */
+.teaching-tile.christmas-devotional {
+    background: linear-gradient(100deg,
+        rgba(229, 72, 77, .10),
+        rgba(255, 250, 242, .035) 50%,
+        rgba(76, 194, 122, .10));
+    /* red / white / green ribbon along the bottom edge */
+    border-image: linear-gradient(to right,
+        var(--xmas-red), var(--xmas-white), var(--xmas-green)) 1;
+}
+/* On prophet pages the line is on the left, so the ribbon runs top to bottom */
+.prophet-page .teaching-tile.christmas-devotional {
+    border-image: linear-gradient(to bottom,
+        var(--xmas-red), var(--xmas-white), var(--xmas-green)) 1;
+}
+
+/* Three-color bullet */
+.teaching-tile.christmas-devotional::before {
+    background: conic-gradient(var(--xmas-red) 0 120deg,
+                               var(--xmas-white) 0 240deg,
+                               var(--xmas-green) 0 360deg);
+    box-shadow: 0 0 10px rgba(229, 72, 77, .5);
+}
+.prophet-page .teaching-tile.christmas-devotional::before {
+    box-shadow: 0 0 0 4px var(--bg), 0 0 12px rgba(229, 72, 77, .5);
+}
+.teaching-tile.christmas-devotional:hover::before {
+    box-shadow: 0 0 12px rgba(76, 194, 122, .7);
+}
+.prophet-page .teaching-tile.christmas-devotional:hover::before {
+    box-shadow: 0 0 0 4px var(--bg), 0 0 14px rgba(76, 194, 122, .7);
+}
+
+/* White title, green links, red type label */
+.teaching-tile.christmas-devotional h2,
+.prophet-page .teaching-tile.christmas-devotional .title {
+    color: var(--xmas-white);
+}
+.teaching-tile.christmas-devotional .sources a,
+.prophet-page .teaching-tile.christmas-devotional .sources a {
+    color: var(--xmas-green);
+}
+.teaching-tile.christmas-devotional .sources a:hover,
+.prophet-page .teaching-tile.christmas-devotional .sources a:hover {
+    color: var(--xmas-white);
+}
+.teaching-tile.christmas-devotional .teaching-type,
+.prophet-page .teaching-tile.christmas-devotional .teaching-type {
+    color: #ff7a7f;
+}
+.teaching-tile.christmas-devotional .topics strong,
+.teaching-tile.christmas-devotional .scripture-references strong,
+.prophet-page .teaching-tile.christmas-devotional .topics strong,
+.prophet-page .teaching-tile.christmas-devotional .scripture-references strong {
+    color: var(--xmas-green);
 }
