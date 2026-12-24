@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "POTFOT-v4";
+const CACHE_NAME = "POTFOT-v5";
 
 const CORE_FILES = [
   "/POTFOT/",
