@@ -1,13 +1,31 @@
 /* =====================================================
-   Deep-teal + amber restyle
-   - Boxes removed: entries are open, bulleted list items
-   - Source-type color coding kept (bullet, title, links)
-   - New: sans-serif headings/UI over a Charter-style reading
-     serif, amber accent for years and active tab, and soft
-     hover/transition polish (see the block at the bottom)
+   THE FORGOTTEN PROPHETS - SHARED STYLESHEET
+
+   CHANGE GUIDE
+   1. Edit global colors and fonts in :root.
+   2. Edit source-type colors in "Source-type accents".
+   3. Edit shared cards, controls, and layouts before the
+      ".prophet-page" section.
+   4. Edit prophet-specific layouts inside that scoped section.
+   5. Avoid duplicate changes in the Polish and Accent blocks.
+
+   SECTION INDEX
+   01  Global variables and base elements
+   02  Source-type accents
+   03  Shared layout and teaching entries
+   04  Controls and view tabs
+   05  Three-column page layout
+   06  Prophet-page layout
+   07  Prophet page teachings and timeline
+   08  Prophet page books shelf
+   09  Portraits and featured prophets
+   10  Polish and motion
+   11  Type-matched accent overrides
+   12  Christmas devotional theme
    ===================================================== */
 
 :root {
+    /* 01 - Global colors */
     --bg: #0e1a22;          /* deep ink-teal */
     --ink: #dce8e8;         /* pale mist */
     --muted: #8ba7ad;       /* sea-glass grey */
@@ -15,9 +33,18 @@
     --panel: #142631;       /* only used for table cells + inputs */
     --accent: #6fb7c4;      /* default bullet/link color (lagoon) */
     --warm: #e8b45a;        /* amber: years, active tab, highlights */
+    --link: #5fd3c0;
+    --link-hover: #9be8da;
+    --control-field: #3f7480;
+
+    /* 01 - Global fonts */
     --font-body: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
     --font-ui: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
 }
+
+/* =====================================================
+   01 - GLOBAL ELEMENTS
+   ===================================================== */
 
 body {
     text-align: center;
@@ -58,12 +85,16 @@ th, td {
 }
 th a, td a { color: #5fd3c0; }
 
-/* ---------- Source-type color coding ----------
-   These classes now only set --accent (bullet, title, links).
-   Backgrounds are no longer filled, so nothing looks like a box. */
+/* =====================================================
+   02 - SOURCE-TYPE ACCENTS
+   Change the color for a source by changing its --accent value.
+   ===================================================== */
+
+/* These classes set --accent for bullets, titles, links, and the
+   type-matched accent layer. */
 
 .collections        { --accent: #cfe8e4; }
-.gc                 { --accent: #6fa8e8; }
+.gc                 { --accent: #1bf3a7; }
 .apostle            { --accent: #8a9ff0; }
 .president          { --accent: #8fd0f0; }  /* sky blue */
 .hc                 { --accent: #9db4ec; }
@@ -88,11 +119,15 @@ th a, td a { color: #5fd3c0; }
 .wasp               { --accent: #8cc3d8; }
 .chc                { --accent: #93a9b0; }
 .misc               { --accent: #6a95aa; }
-.gcldsorg           { --accent: #6742d4; }
+.gcldsorg           { --accent: #e7246f; }
 .youtube             { --accent: #ee6b5e; }
 .christmas-devotional                { --accent: #e5484d; }  /* Christmas red (see the Christmas block at the bottom) */
 .byu-speeches       { --accent: #f0e6d2; }
 .byu-speeches       a { --accent: #8ab4f8; }
+.byu-pathway       { --accent: #fdfd00; }
+.byu-pathway       a { --accent: #307bf3; }
+.byu-hawaii       { --accent: #ff4f09; }
+.byu-hawaii       a { --accent: #ece488; }
 .first-presidency   { --accent: #7aa9d8; }
 .otherprophet       { --accent: #7fb0c8; }
 .epistle-background { --accent: #6a9fb8; }
@@ -108,7 +143,9 @@ th a, td a { color: #5fd3c0; }
     font-size: larger;
 }
 
-/* ---------- Layout helpers ---------- */
+/* =====================================================
+   03 - SHARED LAYOUT AND TEACHING ENTRIES
+   ===================================================== */
 
 .container-flex {
     display: flex;
@@ -238,7 +275,9 @@ th a, td a { color: #5fd3c0; }
     margin: 0 20px 15px 0;
 }
 
-/* ---------- Controls ---------- */
+/* =====================================================
+   04 - CONTROLS AND VIEW TABS
+   ===================================================== */
 
 #timelineButton {
     position: fixed;
@@ -287,7 +326,9 @@ th a, td a { color: #5fd3c0; }
     border-bottom-color: #5fd3c0;
 }
 
-/* ---------- Prophet page layout ---------- */
+/* =====================================================
+   05 - THREE-COLUMN PAGE LAYOUT
+   ===================================================== */
 
 /* Three-column layout: teachings | biography | teachings */
 .page-layout {
@@ -411,7 +452,7 @@ th a, td a { color: #5fd3c0; }
 
 
 /* =====================================================================
-   PROPHET PAGE: single reading column
+   06 - PROPHET-PAGE LAYOUT: single reading column
    Turn it on by adding class="prophet-page" to <body>.
 
    Everything here is scoped to .prophet-page, so prophet pages that
@@ -637,7 +678,11 @@ body.prophet-page {
     color: var(--muted);
 }
 
-/* ---------- Teachings: timeline entries ----------
+/* =====================================================
+   07 - PROPHET PAGE TEACHINGS AND TIMELINE
+   =====================================================
+
+   Timeline entries:
    year in the left gutter | dot on a vertical line | entry text */
 
 .prophet-page .teaching-tile {
@@ -806,7 +851,10 @@ body.prophet-page {
     .prophet-page .teaching-tile::before { top: 5px; }
 }
 
-/* ---------- Books tab: bookshelf (same look as book-collection.html) ---------- */
+/* =====================================================
+   08 - PROPHET PAGE BOOKS SHELF
+   Matches the look of book-collection.html.
+   ===================================================== */
 
 .prophet-page .books-section { display: none; }
 .prophet-page .page-layout[data-view="books"] .books-section { display: block; }
@@ -924,7 +972,9 @@ body.prophet-page {
     .prophet-page .book-shelves .spine { transition: none; }
 }
 
-/* Photo Images, Rights, Etc. */
+/* =====================================================
+   09 - PORTRAITS AND FEATURED PROPHETS
+   ===================================================== */
 .portrait {
     margin: 0;
     width: 200px;          /* matches the img width */
@@ -985,7 +1035,7 @@ body.prophet-page {
 }
 
 /* =====================================================
-   Polish layer (typography + motion)
+   10 - POLISH AND MOTION
    Safe to delete as a block if you want the plain version.
    ===================================================== */
 
@@ -1082,7 +1132,7 @@ a { transition: color .15s ease; }
 }
 
 /* =====================================================
-   Type-matched accents
+   11 - TYPE-MATCHED ACCENT OVERRIDES
    Each entry now picks up its source-type color beyond the
    bullet and title: the timeline line, a soft wash, the type
    label, and the bold labels all follow --accent.
@@ -1125,7 +1175,7 @@ a { transition: color .15s ease; }
 }
 
 /* =====================================================
-   Christmas Devotional: red, white and green
+   12 - CHRISTMAS DEVOTIONAL THEME
    red  = bullet, type label, and the left side of the wash
    white = title
    green = source links, and the right side of the wash
